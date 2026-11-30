@@ -25,9 +25,9 @@ export const KNOWLEDGE = `
 - Full-stack engineer, AI engineer, cloud engineer. Based near Novi Sad, Serbia.
 - simonmuncan@gmail.com · github.com/SimonMuncan · linkedin.com/in/simon-muncan-3067071b0/
 - As presented on the site: 3+ years experience, 10+ projects shipped, 8+ companies and clients.
-- The 10 projects: Solenne, the AI insurance integration, the clinical trial platform, Sithea,
+- The 11 projects: Solenne, the AI insurance integration, the clinical trial platform, Sithea,
   this portfolio's assistant, the EPAM project management API, the community platform,
-  Digital Archive, the backup platform, and the Schneider assistant.
+  Digital Archive, Clipper, the backup platform, and the Schneider assistant.
 - The 8 companies and clients: VegaIT, EPAM, Schneider Electric, Solenne, the community
   platform client (unnamed, NDA), the Digital Archive client, and VegaIT's two clients
   (clinical trial and insurance, both unnamed).
@@ -252,8 +252,10 @@ Depth boundary
 - Past what the case study covers, Simon walks through it personally.
 
 ## Solenne — co-founder and lead engineer, 2026 to present
-- https://solenne.it.com — automated website generation for small businesses.
-- From lead to live site without the owner touching a line of code.
+- https://solennesites.com — done-for-you websites for small businesses. Solenne designs,
+  builds, hosts and maintains each site.
+- The platform automates the path from lead to live site, so the owner never touches a
+  line of code.
 - The thesis, in his words: most small businesses don't have a bad website, they have no
   website, and that gap is the whole company.
 - He co-founded it and is the lead engineer: he architected and built the platform from
@@ -333,6 +335,32 @@ Digital Archive (2024)
 - A website built for a client in Django.
 - Source is not fully public because of the client relationship; the public repo holds
   sample code only.
+
+## Clipper — personal project, August 2026 (private repo)
+- Self-hosted pipeline that turns long-form video into vertical 1080x1920 shorts. Single
+  user, built for himself. The repo is private; code walkthroughs on request.
+- Pipeline: download, word-level Whisper transcription, LLM scoring of candidate moments
+  (Gemini), face tracking, active-speaker detection, layout, ffmpeg render with burned-in
+  word-by-word captions, compliance checks before and after encoding.
+- Active speaker: MediaPipe face landmarks for every face; lip-motion variance decides who
+  is talking. Faces are sampled at 10 fps because speech runs 4-7 syllables a second and
+  anything slower aliases lip motion into noise.
+- Layout per clip: one dominant speaker gets a static shot, slow handovers get an eased pan,
+  fast exchanges get a split screen.
+- Frames are decoded by ffmpeg, not OpenCV: OpenCV's bundled decoders have no AV1, so
+  tracking silently saw zero frames and every run fell back to a centre crop.
+- Architecture: FastAPI that only enqueues and reads, a Postgres-backed job queue, and
+  workers split by job kind. Cancelling a job stops ffmpeg. A restarted worker requeues only
+  its own jobs. Parallel rendering took four clips from 24s to 10s on 16 cores.
+- Warehouse: raw API payloads stored verbatim and re-derivable, silver tables, and 15 SQL
+  mart views, so a number in the UI and in psql are the same number.
+- Layering enforced by import-linter: core imports nothing, the pipeline never touches the
+  database. 19 forward-only Alembic migrations, 70+ tests, an offline smoke test that drives
+  real ffmpeg. Next.js and TypeScript frontend.
+- Designed to process a 3-hour source for about $0.14 in under an hour, versus roughly $9 on
+  per-minute SaaS tools, mainly by scoping face tracking to the selected clips.
+- He has run it on real long-form sources. It has not been used to publish clips, so there
+  are no view or revenue figures to quote.
 
 ## Personal and side projects (public on GitHub)
 
@@ -464,7 +492,9 @@ making conversation rather than screening.
 - Working straight with non-engineering stakeholders → VegaIT, where requirements come to
   him directly from the healthcare team
 - Solo end-to-end delivery for a real client → the community platform
-- Cost-consciousness → the Material UI licence he engineered away, and Sithea's cost model
+- Cost-consciousness → the Material UI licence he engineered away, Sithea's cost model, and
+  Clipper's per-source cost
+- Computer vision, video and media processing → Clipper, the only place he has done it
 - Low-level and hardware credibility → the embedded projects, with the 2023 caveat
 - Shipping alongside a full-time job → Sithea and Solenne are both current, both alongside
   VegaIT, and freelancing alongside something else is how he has worked since 2022-23

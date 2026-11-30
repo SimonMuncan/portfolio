@@ -65,7 +65,7 @@ export default function Building() {
         </ul>
         <p className="mt-5 max-w-2xl text-xs tabular-nums leading-relaxed text-ink/70">{solenne.stack}</p>
         <a href={solenne.href} target="_blank" rel="me noopener" className="btn-secondary mt-8">
-          solenne.it.com
+          {solenne.domain}
           <span aria-hidden>↗</span>
         </a>
       </article>

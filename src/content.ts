@@ -55,7 +55,7 @@ export const act2 = {
       stack: ['FastAPI', 'SQLAlchemy 2.0 (async)', 'PostgreSQL', 'React', 'TypeScript', 'AWS ECS Fargate', 'Terraform'],
       note: 'Confidential codebase. Code walkthroughs on request.',
       links: [
-        { label: 'solenne.it.com', href: 'https://solenne.it.com' },
+        { label: 'solennesites.com', href: 'https://solennesites.com' },
         { label: 'Ask about the architecture', ask: "How is Solenne's backend architected?" },
       ],
     },
@@ -145,6 +145,24 @@ export const act2 = {
       ],
       stack: ['FastAPI', 'PostgreSQL', 'SQLAlchemy', 'Alembic', 'Docker', 'GitHub Actions'],
       links: [{ label: 'GitHub', href: 'https://github.com/SimonMuncan/FastAPI-project' }],
+    },
+    {
+      title: 'Clipper',
+      company: 'Personal Project',
+      period: '2026',
+      summary:
+        'Self-hosted pipeline that turns long-form video into vertical shorts. It transcribes the source, lets an LLM pick the moments, frames whoever is speaking and renders captioned 1080x1920 clips, with a Postgres warehouse built to track what each clip costs and how it performs.',
+      built: [
+        'End-to-end pipeline: word-level Whisper transcription, LLM scoring of candidate moments, ffmpeg render with word-by-word burned-in captions, and compliance checks before and after encoding',
+        'Active-speaker framing: MediaPipe face landmarks for every face, lip-motion variance to decide who is talking, and a per-clip layout planner that picks a static shot, an eased pan or a split screen',
+        'Postgres-backed job queue with workers split by job kind, cancellation that actually stops ffmpeg, and restart-safe requeueing. The API only enqueues and reads; it never renders',
+        'Bronze, silver and mart warehouse: raw API payloads stored verbatim and re-derivable, with 15 SQL views for funnel, clip economics and platform totals, so the UI and psql can never disagree',
+        'Layering enforced by import-linter (core imports nothing, the pipeline never touches the database), 19 forward-only Alembic migrations, 70+ tests and an offline smoke test that drives real ffmpeg',
+        'Designed to process a 3-hour source for about $0.14 in under an hour, against roughly $9 on per-minute SaaS tools, by scoping face tracking to the selected clips and keeping LLM reasoning tokens off',
+      ],
+      stack: ['Python', 'FastAPI', 'PostgreSQL', 'SQLAlchemy', 'Alembic', 'ffmpeg', 'MediaPipe', 'Whisper', 'Gemini', 'Next.js', 'TypeScript'],
+      note: 'Private repository. Code walkthroughs on request.',
+      links: [{ label: 'Ask how speaker framing works', ask: 'How does Clipper decide who is speaking?' }],
     },
     {
       title: 'Automated Backup Platform',
@@ -331,7 +349,7 @@ export const act4 = {
   solenne: {
     label: 'Co-founder & lead engineer',
     heading: 'Solenne',
-    body: 'Automated website generation for small businesses. From lead to live site, without the owner touching a line of code.',
+    body: 'Done-for-you websites for small businesses. Solenne designs, builds, hosts and maintains every site, on a platform that automates the path from lead to live, so the owner never touches a line of code.',
     statement:
       "Most small businesses don't have a bad website. They have no website. That gap is the whole company.",
     role: 'I architected and built the platform from scratch and lead its engineering.',
@@ -344,7 +362,8 @@ export const act4 = {
     ],
     stack:
       'Python · FastAPI · PostgreSQL · SQLAlchemy 2.0 · Alembic · React · TypeScript · Vite · LLM APIs · AWS (Lambda, ECS Fargate, RDS, S3, CloudFront) · Terraform · Docker · GitHub Actions · pytest · Vitest',
-    href: 'https://solenne.it.com',
+    href: 'https://solennesites.com',
+    domain: 'solennesites.com',
   },
   contact: {
     label: 'Contact',

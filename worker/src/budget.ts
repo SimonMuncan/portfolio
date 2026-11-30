@@ -16,15 +16,15 @@ const DAILY_TOKEN_BUDGET = 300_000
 
 // Claimed up front, reconciled against real usage once the reply lands. Sized
 // as a generous upper bound for one exchange: full history in, capped reply out.
-// The dossier is ~7.6k tokens of that on its own and rides on every request, so
+// The dossier is ~8.1k tokens of that on its own and rides on every request, so
 // this tracks the size of knowledge.ts — under-reserving would let a burst of
 // concurrent requests each pass the cap check and collectively overshoot it.
 // Reservations are refunded as each reply settles, so this only ever stacks
 // across genuinely in-flight requests.
-// ~7.6k dossier + 20 history messages capped at 800 chars each + a 600-token
-// reply lands near 12.4k, so this keeps a little headroom above the real worst
+// ~8.1k dossier + 20 history messages capped at 800 chars each + a 600-token
+// reply lands near 12.9k, so this keeps a little headroom above the real worst
 // case rather than sitting on it. Re-measure after any sizable dossier edit:
-// the headroom is ~1.6k now, so another section this size needs a bigger cap.
+// the headroom is ~1.1k now, so another section this size needs a bigger cap.
 const RESERVED_TOKENS = 14_000
 
 const RATE_LIMIT_MAX = 12 // messages per IP...
