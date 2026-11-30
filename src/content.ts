@@ -139,9 +139,11 @@ export const act2 = {
       summary:
         'Backend for an enterprise project management platform, shipped with the engineering practice around it, not just the endpoints.',
       built: [
-        'FastAPI service on PostgreSQL and SQLAlchemy, with Alembic migrations and its own authentication layer',
+        'FastAPI service on PostgreSQL and SQLAlchemy, with Alembic migrations',
+        'OAuth2 password flow with JWT access tokens, enforced in middleware so every non-public route is authenticated by default',
+        'Per-project membership with invites, and a partial unique index in Postgres that allows at most one admin per project, enforced by the database rather than application code',
         'Clean split between models, schemas and service logic',
-        'Docker, separate GitHub Actions CI and CD pipelines, pre-commit hooks and a pytest suite',
+        'GitHub Actions CI gating every push on mypy, black, flake8, isort and 25 pytest tests against PostgreSQL, a CD workflow that builds the Docker image on main, and pre-commit hooks',
       ],
       stack: ['FastAPI', 'PostgreSQL', 'SQLAlchemy', 'Alembic', 'Docker', 'GitHub Actions'],
       links: [{ label: 'GitHub', href: 'https://github.com/SimonMuncan/FastAPI-project' }],

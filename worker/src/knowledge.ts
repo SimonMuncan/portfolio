@@ -163,10 +163,17 @@ Boundary
 - An internship, not a permanent role. Say so if anyone asks what the position was.
 - Enterprise project management platform.
 - The backend is public: https://github.com/SimonMuncan/FastAPI-project
-- FastAPI service with PostgreSQL and SQLAlchemy, Alembic migrations, its own
-  authentication layer, and a clean split between models, schemas, and service logic.
+- FastAPI service with PostgreSQL and SQLAlchemy, Alembic migrations, and a clean split
+  between models, schemas, and service logic. A small codebase: about nine endpoints.
+- Auth: OAuth2 password flow with JWT access tokens, checked in middleware, so every route
+  is authenticated by default and public routes are the explicit exception.
+- Users join projects by invite. A partial unique index in Postgres (on is_admin = true)
+  allows at most one admin per project, so the rule lives in the database rather than in
+  application code.
 - The engineering discipline is the point more than the endpoints: Dockerfile and
-  docker-compose, separate GitHub Actions CI and CD pipelines, pre-commit hooks, pytest suite.
+  docker-compose, a GitHub Actions CI pipeline that gates every push on mypy, black, flake8,
+  isort and 25 pytest tests against PostgreSQL, pre-commit hooks, and a CD workflow that
+  builds the Docker image on main. The CD workflow builds the image; it does not deploy.
 - This is the repo to point at when someone asks whether he ships production practice
   or just working code.
 
